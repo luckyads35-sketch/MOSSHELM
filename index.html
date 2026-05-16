@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="moss">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MOSSHELM · woodland shell · ancient shelter</title>
+  <!-- Typography: organic serif + weathered sans with forest spirit -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root[data-theme="moss"] {
+      --bg: #0e1912;
+      --surface: #17261c;
+      --surface-elevated: #1f3326;
+      --text: #e2efdf;
+      --text-soft: #bdd3b3;
+      --text-muted: #547a5e;
+      --accent: #8bae7c;
+      --accent-glow: #b2d4a0;
+      --accent-deep: #5f8b5a;
+      --accent-subtle: #2e4236;
+      --border-light: #2c4635;
+      --shadow-sm: 0 12px 24px -8px rgba(0,0,0,0.5);
+      --shadow-lg: 0 25px 40px -12px rgba(0,0,0,0.8);
+      --transition: 0.3s ease;
+      --radius-card: 24px 8px 24px 8px;
+      --grid-gap: 1.8rem;
+    }
+
+    :root[data-theme="birch"] {
+      --bg: #f1f5ec;
+      --surface: #ffffff;
+      --surface-elevated: #fafef5;
+      --text: #2a3a2a;
+      --text-soft: #5f7357;
+      --text-muted: #bfcfb3;
+      --accent: #7e9a6b;
+      --accent-glow: #9bbe83;
+      --accent-deep: #5c784a;
+      --accent-subtle: #e0ecd9;
+      --border-light: #d3e0ca;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Quicksand', sans-serif;
+      scroll-behavior: smooth;
+      font-weight: 400;
+      line-height: 1.45;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--surface); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 20px; }
+
+    /* header — forest canopy */
+    .mosshelm-header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      background: rgba(14, 25, 18, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid var(--accent);
+      transition: var(--transition);
+    }
+    [data-theme="birch"] .mosshelm-header {
+      background: rgba(241, 245, 236, 0.94);
+      border-bottom-color: var(--accent);
+    }
+
+    .nav-moss {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .brand-moss {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--accent-glow);
+      text-transform: uppercase;
+      border-bottom: 2px dotted var(--accent);
+    }
+    .brand-moss small {
+      font-size: 0.55rem;
+      font-weight: 400;
+      letter-spacing: 3px;
+      margin-left: 6px;
+      color: var(--text-soft);
+    }
+
+    .nav-moss-links {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+    }
+    .nav-moss-links a {
+      color: var(--text-soft);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .nav-moss-links a:hover { color: var(--accent-glow); border-bottom: 1px solid; padding-bottom: 2px; }
+
+    .moss-utils {
+      display: flex;
+      gap: 1.3rem;
+      align-items: center;
+    }
+    #themeToggleMoss {
+      background: var(--accent-subtle);
+      border: none;
+      padding: 5px 12px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .moss-cart {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+    }
+    .cart-count-moss {
+      background: var(--accent);
+      color: #0e1912;
+      font-size: 0.55rem;
+      font-weight: 800;
+      border-radius: 30px;
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: -8px;
+      right: -14px;
+    }
+
+    /* hero — woodland realm */
+    .hero-forest {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background-image: url('https://images.unsplash.com/photo-1441974231531-c622288dbd6f?q=80&w=2071&auto=format&fit=crop');
+      background-size: cover;
+      background-position: 50% 40%;
+    }
+    .hero-forest::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, #0c1811cc 0%, #14261bbb 100%);
+      z-index: 1;
+    }
+    .hero-moss-content {
+      position: relative;
+      z-index: 2;
+      max-width: 660px;
+      padding: 0 6%;
+    }
+    .hero-moss-badge {
+      font-size: 0.6rem;
+      letter-spacing: 5px;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: var(--accent-glow);
+      border-left: 4px solid var(--accent);
+      padding-left: 14px;
+    }
+    .hero-moss-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 12vw, 7rem);
+      font-weight: 700;
+      line-height: 1.0;
+      margin-bottom: 0.8rem;
+      color: #edf5e6;
+      letter-spacing: -1px;
+    }
+    .hero-moss-offer {
+      font-size: 0.7rem;
+      font-weight: 500;
+      margin-bottom: 2rem;
+      background: rgba(0,0,0,0.4);
+      display: inline-block;
+      padding: 0.45rem 1.2rem;
+      backdrop-filter: blur(4px);
+      border-radius: 60px;
+    }
+
+    .btn-moss {
+      background: var(--accent);
+      border: none;
+      padding: 0.85rem 2.2rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-block;
+      text-decoration: none;
+      color: #0e1912;
+      border-radius: 60px;
+    }
+    .btn-moss:hover {
+      background: var(--accent-glow);
+      transform: scale(0.98);
+      letter-spacing: 4px;
+    }
+
+    /* collection header */
+    .moss-collection {
+      max-width: 1440px;
+      margin: 3rem auto 0.5rem auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.7rem;
+    }
+    .moss-collection h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+    .moss-collection p {
+      color: var(--accent-glow);
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+    }
+
+    /* product grid — organic forms */
+    .grid-moss {
+      max-width: 1440px;
+      margin: 2rem auto 5rem auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--grid-gap);
+    }
+
+    .moss-card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      transition: var(--transition);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+    .moss-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-glow);
+      box-shadow: var(--shadow-lg);
+    }
+    .moss-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--surface-elevated);
+    }
+    .moss-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .moss-card:hover .moss-media img { transform: scale(1.03); }
+    .moss-quick {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(23, 38, 28, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 0.8rem;
+      opacity: 0;
+      transition: 0.2s;
+      text-align: center;
+    }
+    .moss-card:hover .moss-quick { opacity: 1; }
+    .moss-quick button {
+      background: var(--accent);
+      border: none;
+      width: 90%;
+      padding: 0.6rem;
+      font-size: 0.55rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #111;
+      border-radius: 60px;
+    }
+    .moss-quick button:hover { background: white; color: #17261c; }
+
+    .moss-info {
+      padding: 1rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .moss-detail h4 {
+      font-size: 0.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-glow);
+      letter-spacing: 2px;
+    }
+    .moss-detail h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .moss-price { text-align: right; }
+    .moss-current { font-weight: 800; font-size: 1rem; }
+    .moss-old { font-size: 0.65rem; text-decoration: line-through; color: var(--text-muted); margin-left: 0.3rem; }
+
+    /* cart — woodland shelter */
+    .cart-overlay-moss {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.96);
+      backdrop-filter: blur(20px);
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+    }
+    .cart-overlay-moss.active { visibility: visible; opacity: 1; }
+    .cart-moss-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 520px;
+      height: 100vh;
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      box-shadow: var(--shadow-lg);
+      z-index: 2001;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-overlay-moss.active .cart-moss-panel { transform: translateX(0); }
+    .cart-moss-header {
+      padding: 1.4rem;
+      border-bottom: 1px solid var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-moss-header h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent-glow);
+    }
+    .close-moss-cart {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .cart-moss-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .moss-cart-item {
+      display: flex;
+      gap: 1rem;
+      padding: 0.8rem;
+      background: var(--surface-elevated);
+      border-left: 3px solid var(--accent);
+      position: relative;
+      border-radius: 16px;
+    }
+    .moss-cart-img {
+      width: 70px;
+      height: 85px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    .moss-cart-details { flex: 1; }
+    .moss-cart-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .moss-cart-price { font-size: 0.75rem; color: var(--accent-glow); margin-top: 4px; }
+    .moss-cart-qty {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .moss-qty-btn {
+      background: var(--accent-subtle);
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .moss-qty-btn:hover { background: var(--accent); color: #111; }
+    .moss-remove {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .cart-moss-footer {
+      padding: 1.5rem;
+      border-top: 2px solid var(--accent);
+      background: var(--surface);
+    }
+    .moss-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .moss-checkout {
+      width: 100%;
+      background: var(--accent);
+      border: none;
+      padding: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      cursor: pointer;
+      border-radius: 60px;
+      transition: 0.2s;
+      color: #0e1912;
+    }
+    .moss-checkout:hover { background: var(--accent-glow); transform: scale(0.98);}
+    .empty-moss-cart { text-align: center; color: var(--text-soft); padding: 2rem; font-size: 0.75rem;}
+
+    footer {
+      background: var(--surface-elevated);
+      margin-top: 2rem;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--accent);
+    }
+    .footer-moss {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .footer-moss-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent-glow);
+    }
+    .footer-moss-regions {
+      font-size: 0.5rem;
+      letter-spacing: 3px;
+      color: var(--text-soft);
+      margin: 0.6rem 0 1rem;
+    }
+
+    /* modal — ancient grove */
+    .modal-moss {
+      position: fixed;
+      inset: 0;
+      z-index: 2200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.97);
+      backdrop-filter: blur(24px);
+      transition: opacity 0.25s;
+    }
+    .modal-moss-block {
+      background: var(--surface);
+      max-width: 530px;
+      width: 100%;
+      border-radius: 40px 12px 40px 12px;
+      border-top: 5px solid var(--accent);
+      padding: 2rem 2rem 2.2rem;
+      position: relative;
+      text-align: center;
+      box-shadow: 0 35px 45px rgba(0,0,0,0.7);
+    }
+    .modal-moss-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .modal-moss-icon {
+      width: 70px;
+      height: 70px;
+      background: rgba(139, 174, 124, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 2rem;
+      border-radius: 60px;
+      border: 1px solid var(--accent);
+      color: var(--accent-glow);
+    }
+    .modal-moss-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--accent-glow);
+      margin-bottom: 0.2rem;
+    }
+    .modal-moss-desc {
+      color: var(--text-soft);
+      line-height: 1.5;
+      font-size: 0.85rem;
+      margin: 0.8rem 0;
+    }
+    .modal-moss-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.6rem;
+    }
+    .btn-moss-primary {
+      background: var(--accent);
+      border: none;
+      padding: 0.7rem 2rem;
+      font-weight: 700;
+      font-size: 0.7rem;
+      border-radius: 60px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      color: #0e1912;
+    }
+    .btn-moss-secondary {
+      background: transparent;
+      border: 1px solid var(--accent);
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.7rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .modal-fade-moss { opacity: 0; pointer-events: none; transition: opacity 0.2s; display: none; }
+
+    @media (max-width: 780px) {
+      .nav-moss { flex-direction: column; gap: 0.6rem; }
+      .grid-moss { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- entry modal: MOSSHELM invitation -->
+<div id="entryModalMoss" class="modal-moss">
+  <div class="modal-moss-block">
+    <button id="closeMossModal" class="modal-moss-close"><i class="fas fa-leaf"></i></button>
+    <div class="modal-moss-icon"><i class="fas fa-tree"></i></div>
+    <h2 class="modal-moss-title">MOSSHELM</h2>
+    <p class="modal-moss-desc">Ancient woodland wisdom · organic shelter. Garments woven from earth's quiet strength. Enter the grove.</p>
+    <div class="modal-moss-buttons">
+      <button id="enterMossBtn" class="btn-moss-primary">ENTER THE WOODS</button>
+      <button id="laterMossBtn" class="btn-moss-secondary">WANDER LATER</button>
+    </div>
+  </div>
+</div>
+
+<header class="mosshelm-header">
+  <div class="nav-moss">
+    <div class="brand-moss">MOSSHELM<small>· SHELTER</small></div>
+    <nav class="nav-moss-links">
+      <a href="#shopMoss">CANOPY</a>
+      <a href="#shopMoss">LAYERS</a>
+      <a href="#shopMoss">ROOTS</a>
+      <a href="#">WILDS</a>
+    </nav>
+    <div class="moss-utils">
+      <button id="themeToggleMoss">🌿 BIRCH MODE</button>
+      <div class="moss-cart" id="cartIconMoss">
+        <i class="fas fa-basket"></i>
+        <span class="cart-count-moss" id="cartCountMoss">0</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero-forest">
+    <div class="hero-moss-content">
+      <div class="hero-moss-badge">ANCIENT · ORGANIC · ROOTED</div>
+      <h1 class="hero-moss-title">MOSSHELM</h1>
+      <div class="hero-moss-offer">First forage: <strong>15% off</strong> your first woodland piece</div>
+      <a href="#shopMoss" class="btn-moss">DISCOVER GEAR →</a>
+    </div>
+  </section>
+
+  <div class="moss-collection" id="shopMoss">
+    <h2>Elder Grove · Earth Woven</h2>
+    <p>12 forest artifacts</p>
+  </div>
+
+  <div class="grid-moss" id="productGridMoss"></div>
+</main>
+
+<footer>
+  <div class="footer-moss">
+    <div class="footer-moss-brand">MOSSHELM</div>
+    <div class="footer-moss-regions">SHERWOOD · BLACK FOREST · TAIGA · CELTIC GROVES</div>
+    <p style="font-size:0.55rem; opacity:0.7;">© 2026 MOSSHELM — rooted in nature, carried by wanderers.</p>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div id="cartOverlayMoss" class="cart-overlay-moss">
+  <div class="cart-moss-panel">
+    <div class="cart-moss-header">
+      <h3>🍃 MOSS PACK</h3>
+      <button class="close-moss-cart" id="closeCartMoss"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-moss-items" id="cartItemsMoss">
+      <div class="empty-moss-cart">Your pack is empty.<br>Add woodland gear.</div>
+    </div>
+    <div class="cart-moss-footer" id="cartFooterMoss" style="display: none;">
+      <div class="moss-total"><span>Total (USD)</span><span id="cartTotalMoss">$0</span></div>
+      <button class="moss-checkout" id="checkoutMossBtn">🌲 FORAGE & CLAIM</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // MOSSHELM collection — forest-forged utility
+  const mossProducts = [
+    { id: 401, name: "Canopy Cloak", category: "OUTER", original: 880, price: 748, img: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=687&auto=format&fit=crop", alt: "cloak" },
+    { id: 402, name: "Lichen Tunic", category: "TOPS", original: 320, price: 272, img: "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?q=80&w=687&auto=format&fit=crop", alt: "tunic" },
+    { id: 403, name: "Mossweave Shirt", category: "LAYER", original: 550, price: 467, img: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=715&auto=format&fit=crop", alt: "shirt" },
+    { id: 404, name: "Rootbound Pants", category: "BOTTOMS", original: 440, price: 374, img: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=600&auto=format&fit=crop", alt: "pants" },
+    { id: 405, name: "Fern Anorak", category: "KNIT", original: 760, price: 646, img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=600&auto=format&fit=crop", alt: "anorak" },
+    { id: 406, name: "Bark Vest", category: "VEST", original: 390, price: 331, img: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=687&auto=format&fit=crop", alt: "vest" },
+    { id: 407, name: "Hemlock Smock", category: "SMOCK", original: 980, price: 833, img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=687&auto=format&fit=crop", alt: "smock" },
+    { id: 408, name: "Elderfield Coat", category: "COAT", original: 1280, price: 1088, img: "https://images.unsplash.com/photo-1598032895397-b9472444bf93?q=80&w=2070&auto=format&fit=crop", alt: "coat" },
+    { id: 409, name: "Cedar Cargo", category: "BOTTOMS", original: 500, price: 425, img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=600&auto=format&fit=crop", alt: "cargo" },
+    { id: 410, name: "Hazel Hood", category: "HOODIE", original: 310, price: 263, img: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=764&auto=format&fit=crop", alt: "hoodie" },
+    { id: 411, name: "Permafrost Shell", category: "OUTER", original: 1680, price: 1428, img: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?q=80&w=688&auto=format&fit=crop", alt: "perma" },
+    { id: 412, name: "Willow Shacket", category: "SHIRT", original: 600, price: 510, img: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?q=80&w=687&auto=format&fit=crop", alt: "shacket" }
+  ];
+
+  let cartMoss = [];
+
+  const cartOverlayMossDiv = document.getElementById('cartOverlayMoss');
+  const cartMossIcon = document.getElementById('cartIconMoss');
+  const closeCartMossBtn = document.getElementById('closeCartMoss');
+  const cartMossContainer = document.getElementById('cartItemsMoss');
+  const cartMossFooter = document.getElementById('cartFooterMoss');
+  const cartMossTotalSpan = document.getElementById('cartTotalMoss');
+  const cartMossCountSpan = document.getElementById('cartCountMoss');
+
+  function persistMossCart() { localStorage.setItem('MOSSHELM_CART', JSON.stringify(cartMoss)); }
+  function loadMossCart() {
+    const saved = localStorage.getItem('MOSSHELM_CART');
+    if (saved) cartMoss = JSON.parse(saved);
+    renderMossCart();
+    updateMossCount();
+  }
+  function updateMossCount() { cartMossCountSpan.innerText = cartMoss.reduce((sum,i)=>sum+i.qty,0); }
+
+  function renderMossCart() {
+    if (!cartMossContainer) return;
+    if (cartMoss.length === 0) {
+      cartMossContainer.innerHTML = '<div class="empty-moss-cart">Your pack is empty.<br>Add woodland gear.</div>';
+      cartMossFooter.style.display = 'none';
+      updateMossCount(); persistMossCart(); return;
+    }
+    cartMossFooter.style.display = 'block';
+    let html = ''; let total = 0;
+    cartMoss.forEach(item => {
+      total += item.price * item.qty;
+      html += `<div class="moss-cart-item" data-id="${item.id}">
+          <img class="moss-cart-img" src="${item.img}" alt="${item.name}">
+          <div class="moss-cart-details">
+            <div class="moss-cart-name">${item.name}</div>
+            <div class="moss-cart-price">$${item.price.toLocaleString()}</div>
+            <div class="moss-cart-qty">
+              <button class="moss-qty-dec" data-id="${item.id}">−</button>
+              <span>${item.qty}</span>
+              <button class="moss-qty-inc" data-id="${item.id}">+</button>
+            </div>
+          </div>
+          <button class="moss-remove" data-id="${item.id}"><i class="fas fa-trash-alt"></i></button>
+        </div>`;
+    });
+    cartMossContainer.innerHTML = html;
+    cartMossTotalSpan.innerText = `$${total.toLocaleString()}`;
+    document.querySelectorAll('.moss-qty-dec').forEach(btn => btn.addEventListener('click', () => updateMossQty(parseInt(btn.dataset.id), -1)));
+    document.querySelectorAll('.moss-qty-inc').forEach(btn => btn.addEventListener('click', () => updateMossQty(parseInt(btn.dataset.id), 1)));
+    document.querySelectorAll('.moss-remove').forEach(btn => btn.addEventListener('click', () => removeMossItem(parseInt(btn.dataset.id))));
+    updateMossCount(); persistMossCart();
+  }
+  function updateMossQty(pid, delta) {
+    const idx = cartMoss.findIndex(i=>i.id===pid);
+    if(idx !== -1){
+      const nq = cartMoss[idx].qty + delta;
+      if(nq <= 0) cartMoss.splice(idx,1);
+      else cartMoss[idx].qty = nq;
+      renderMossCart();
+    }
+  }
+  function removeMossItem(pid){ cartMoss = cartMoss.filter(i=>i.id!==pid); renderMossCart(); }
+  function addToMossCart(pid){
+    const prod = mossProducts.find(p=>p.id===pid);
+    if(!prod) return;
+    const existing = cartMoss.find(i=>i.id===pid);
+    if(existing) existing.qty += 1;
+    else cartMoss.push({id:prod.id, name:prod.name, price:prod.price, qty:1, img:prod.img});
+    renderMossCart();
+    const btn = document.querySelector(`.moss-add-${pid}`);
+    if(btn){ let old = btn.innerText; btn.innerText="✓ ADDED"; setTimeout(()=>btn.innerText=old,700); }
+    cartOverlayMossDiv.classList.add('active');
+  }
+
+  function renderMossProducts() {
+    const container = document.getElementById('productGridMoss');
+    if(!container) return;
+    container.innerHTML = '';
+    mossProducts.forEach(p => {
+      const disc = Math.round(((p.original-p.price)/p.original)*100);
+      const card = document.createElement('div');
+      card.className = 'moss-card';
+      card.innerHTML = `
+        <div class="moss-media">
+          <img src="${p.img}" alt="${p.alt||p.name}" loading="lazy">
+          <div class="moss-quick"><button class="moss-add-${p.id} add-moss-btn" data-id="${p.id}">🍃 ADD TO PACK</button></div>
+        </div>
+        <div class="moss-info">
+          <div class="moss-detail"><h4>${p.category}</h4><h3>${p.name}</h3></div>
+          <div class="moss-price"><span class="moss-current">$${p.price.toLocaleString()}</span><span class="moss-old">$${p.original.toLocaleString()}</span><span style="font-size:0.55rem;color:var(--accent-glow);display:block;text-align:right;">-${disc}%</span></div>
+        </div>`;
+      container.appendChild(card);
+    });
+    document.querySelectorAll('.add-moss-btn').forEach(btn => btn.addEventListener('click', (e)=>{ e.preventDefault(); addToMossCart(parseInt(btn.dataset.id)); }));
+  }
+
+  function initThemeMoss() {
+    const stored = localStorage.getItem('MOSSHELM-theme');
+    let theme = stored || 'moss';
+    document.documentElement.setAttribute('data-theme', theme);
+    const toggle = document.getElementById('themeToggleMoss');
+    if(toggle) toggle.textContent = theme === 'moss' ? '🌾 BIRCH MODE' : '🌿 MOSS MODE';
+  }
+  function toggleThemeMoss() {
+    const curr = document.documentElement.getAttribute('data-theme');
+    const next = curr === 'moss' ? 'birch' : 'moss';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('MOSSHELM-theme', next);
+    const toggleBtn = document.getElementById('themeToggleMoss');
+    if(toggleBtn) toggleBtn.textContent = next === 'moss' ? '🌾 BIRCH MODE' : '🌿 MOSS MODE';
+  }
+
+  // modal handlers
+  const modalMossElem = document.getElementById('entryModalMoss');
+  const enterMoss = document.getElementById('enterMossBtn'), laterMoss = document.getElementById('laterMossBtn'), closeMossModalBtn = document.getElementById('closeMossModal');
+  function closeMossModalFunc() {
+    if(modalMossElem){
+      modalMossElem.classList.add('modal-fade-moss');
+      setTimeout(()=>modalMossElem.style.display='none',200);
+    }
+  }
+  if(enterMoss) enterMoss.addEventListener('click', closeMossModalFunc);
+  if(laterMoss) laterMoss.addEventListener('click', closeMossModalFunc);
+  if(closeMossModalBtn) closeMossModalBtn.addEventListener('click', closeMossModalFunc);
+  if(modalMossElem) modalMossElem.addEventListener('click',(e)=>{ if(e.target===modalMossElem) closeMossModalFunc(); });
+
+  cartMossIcon?.addEventListener('click',()=>cartOverlayMossDiv.classList.add('active'));
+  closeCartMossBtn?.addEventListener('click',()=>cartOverlayMossDiv.classList.remove('active'));
+  cartOverlayMossDiv?.addEventListener('click',(e)=>{ if(e.target===cartOverlayMossDiv) cartOverlayMossDiv.classList.remove('active'); });
+  document.getElementById('checkoutMossBtn')?.addEventListener('click',()=>{ alert('Mosshelm embraces your journey. Your woodland order is sealed.'); cartMoss=[]; renderMossCart(); cartOverlayMossDiv.classList.remove('active'); });
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{ a.addEventListener('click',function(e){ const hash=this.getAttribute('href'); if(hash==="#") return; const sec=document.querySelector(hash); if(sec){ e.preventDefault(); sec.scrollIntoView({behavior:'smooth'}); } }); });
+
+  renderMossProducts();
+  initThemeMoss();
+  loadMossCart();
+  document.getElementById('themeToggleMoss')?.addEventListener('click', toggleThemeMoss);
+</script>
+</body>
+</html>
